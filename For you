@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🫶 I have Something for you 🫶</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(#ff5f6d, #ffc371);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Comic Sans MS', cursive;
+        overflow: hidden;
+    }
+
+    .page {
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        font-size: 3.2rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+        margin-top: 15px;
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 1.4rem;
+        border: none;
+        border-radius: 30px;
+        background: white;
+        color: #ff3f6c;
+        cursor: pointer;
+        margin-top: 25px;
+        transition: transform 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    img {
+        width: 260px;
+        border-radius: 20px;
+        margin-top: 20px;
+        box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 24px;
+        animation: floatUp 5s linear forwards;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-800px);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+    <h1>🫶 I have Something for you 🫶</h1>
+    <button onclick="openGift()">Please Click Here 💌</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="page2">
+    <h1>Happy Rose Day Shweta 🌹</h1>
+    <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3YzAzZzZpMHp4ZWk3ZjV1NXIxNjZ5emt4a3dlbzNwcTQwbHJ2bHV1byZlcD12MV9naWZzX3NlYXJjaCZjdD1n/NxQU6b7nQOmIQyc3BY/giphy.gif">
+    <h2>Rose for my cute rose 🌹</h2>
+    <button onclick="nextGift()">Click Here 💌</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="page3">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWdzanZuOWJheGE2MDYwNm40MjZ2azY0djZpNnp3OTE1d3phZndzOSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/YDB4EF3U6i6IM/giphy.gif">
+    <h2>I love you forever<3000 💝</h2>
+</div>
+
+<script>
+function createHearts() {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+
+function openGift() {
+    for (let i = 0; i < 100; i++) {
+        setTimeout(createHearts, i * 20);
+    }
+
+    setTimeout(() => {
+        document.getElementById("page1").classList.add("hidden");
+        document.getElementById("page2").classList.remove("hidden");
+        setInterval(createHearts, 250);
+    }, 800);
+}
+
+function nextGift() {
+    document.getElementById("page2").classList.add("hidden");
+    document.getElementById("page3").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
